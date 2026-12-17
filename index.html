@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V-MEDI CARE | 한국인을 위한 베트남 병원 이용 안내</title>
+  <link rel="icon" href="/mark.svg">
+</head>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top"><img src="/mark.svg" alt="">V-MEDI CARE</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#about">진료과 찾기</a>
+        <a href="#nearby">병원 찾기</a>
+        <a href="#guide">방문 준비</a>
+        <a href="#phrases">의료 표현</a>
+        <a href="#faq">FAQ</a>
+        <a href="#chat">AI 상담</a>
+      </nav>
+      <div class="phones"><a href="tel:115"><i data-lucide="phone-call"></i>구급차 115</a><a href="tel:+82232100404">영사콜센터 +82-2-3210-0404</a></div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="about">
+      <img src="/hospital.png" alt="베트남 병원에서 한국인 고객에게 진료 절차를 설명하는 의료진" fetchpriority="high">
+      <div class="wrap">
+        <p class="label">베트남 거주자 · 여행자를 위한 독립 의료 정보 서비스</p>
+        <h1>어디가 <span>불편하신가요?</span></h1>
+        <p>증상이나 진료과 이름으로 관련 진료과를 찾아보세요.</p>
+        <form id="search" role="search">
+          <i data-lucide="search"></i>
+          <input type="search" aria-label="증상 또는 진료과 검색" placeholder="배가 아파요, 두통, 치과" maxlength="100" autocomplete="off">
+          <button>검색</button>
+        </form>
+        <div class="quick"><a href="#nearby"><i data-lucide="map-pin"></i>주변 병원 찾기</a><a href="#emergency"><i data-lucide="siren"></i>응급 안내</a></div>
+      </div>
+    </section>
+    <section class="wrap" id="departments">
+      <div class="row">
+        <h2 id="results" aria-live="polite" tabindex="-1">진료과 안내</h2>
+        <button id="all" hidden>전체 보기</button>
+      </div>
+      <p>증상만으로 진료과를 확정할 수 없습니다. 적합한 진료과는 의료진에게 확인하세요.</p>
+      <div id="warning" hidden></div>
+      <div id="matches"></div>
+      <button id="continue" hidden><i data-lucide="messages-square"></i>검색 내용으로 AI 상담하기</button>
+      <p id="empty" hidden>증상을 명확히 구분하기 어려워 전체 진료과를 보여드립니다. <a href="#phrases">의료 표현 더 보기</a></p>
+      <div id="cards"></div>
+    </section>
+    <dialog id="detail" aria-labelledby="dept-title">
+      <div class="row">
+        <h2 id="dept-title"></h2>
+        <a class="call" href="tel:115">구급차 115</a>
+        <button id="close" aria-label="상세 안내 닫기"><i data-lucide="x"></i></button>
+      </div>
+      <div class="content">
+        <div id="urgent-info" hidden></div>
+        <p id="description"></p>
+        <h3>주요 증상</h3>
+        <p id="symptoms"></p>
+        <h3>방문 시 참고 사항</h3>
+        <p id="tip"></p>
+        <h3>증상 설명과 의료진에게 할 질문</h3>
+        <div id="medical-phrases"></div>
+        <h3>자주 묻는 질문</h3>
+        <details><summary></summary><p></p></details>
+        <small>진료과 선택은 정보 탐색용입니다. 실제 진료과는 의료진에게 확인하세요.</small>
+        <button id="map-dept">이 진료과 주변 병원 찾기</button>
+        <button id="ask"><i data-lucide="messages-square"></i>AI에 질문하기</button>
+        <button id="suggestion"></button>
+      </div>
+    </dialog>
+    <section class="wrap panel" id="nearby">
+      <h2><i data-lucide="map-pin"></i>주변 병원 찾기</h2>
+      <p>지역과 진료과로 Google Maps에서 검색합니다. 운영 시간과 통역 가능 여부는 병원에 직접 확인하세요.</p>
+      <div class="filters">
+        <label>지역<select id="city">
+          <option value="Việt Nam">베트남 전체</option>
+          <option value="Hà Nội">하노이</option>
+          <option value="Thành phố Hồ Chí Minh">호찌민</option>
+          <option value="Đà Nẵng">다낭</option>
+          <option value="Nha Trang">나트랑</option>
+          <option value="Phú Quốc">푸꾸옥</option>
+        </select></label>
+        <label>진료과<select id="specialty"><option value="">전체 진료과</option></select></label>
+        <a id="maps" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i>지도에서 검색</a>
+        <button id="locate"><i data-lucide="locate-fixed"></i>현재 위치로 찾기</button>
+      </div>
+      <small id="geo-status" role="status">현재 위치 검색에 동의하면 대략적인 좌표를 Google Maps에 전달합니다. 사이트에는 저장하지 않습니다.</small>
+    </section>
+    <div class="wrap columns">
+      <section class="panel" id="guide">
+        <h2><i data-lucide="hospital"></i>병원 이용 안내</h2>
+        <article>
+          <h3>방문 전 준비</h3>
+          <p>여권 등 신분증과 결제 수단을 챙기세요. 보험에 가입했다면 보험 정보도 준비하세요. 증상과 시작 시점, 복용 중인 약을 적어 두면 설명하기 편합니다.</p>
+        </article>
+        <article>
+          <h3>병원에 직접 문의</h3>
+          <p>병원 공식 홈페이지의 연락처로 진료 시간, 예약 필요 여부와 준비물을 확인하세요. 통역이 필요하다면 지원 언어와 비용을 함께 물어보세요.</p>
+        </article>
+        <article>
+          <h3>도착 후 접수</h3>
+          <p>안내 데스크에서 접수 창구 위치를 물어보세요. 신분증과 예약 내역이 있다면 함께 제시하고, 대기 장소와 순서를 확인하세요.</p>
+        </article>
+        <h3>방문 준비 체크리스트</h3>
+        <small>필요한 서류는 병원에 따라 다릅니다. 체크 내용은 저장하지 않습니다.</small>
+        <div class="checklist">
+          <label><input type="checkbox">여권 등 신분증</label>
+          <label><input type="checkbox">보험 관련 서류</label>
+          <label><input type="checkbox">복용 중인 약 정보</label>
+          <label><input type="checkbox">알레르기 정보</label>
+          <label><input type="checkbox">기존 진료 기록</label>
+        </div>
+      </section>
+      <section class="panel" id="phrases">
+        <h2><i data-lucide="languages"></i>상황별 의료 표현</h2>
+        <p>상황을 선택하고 베트남어 문장을 직원에게 보여주세요.</p>
+        <div class="categories" role="group" aria-label="상황 선택"></div>
+        <div id="translation" aria-live="polite"></div>
+        <small>중요한 진료 내용은 의료진과 전문 통역을 통해 확인하세요.</small>
+        <small id="voice-state" role="status"></small>
+      </section>
+    </div>
+    <section class="wrap panel" id="emergency">
+      <h2><i data-lucide="siren"></i>응급 상황 안내</h2>
+      <p>의식 소실, 호흡곤란, 심한 출혈, 갑작스러운 심한 두통이나 마비가 의심되면 검색이나 AI 답변을 기다리지 말고 즉시 115에 연락하세요.</p>
+      <div class="phones"><a href="tel:115">베트남 구급차 115</a><a href="tel:+82232100404">대한민국 영사콜센터 +82-2-3210-0404</a></div>
+      <p>베트남 응급전화는 베트남어로 운영됩니다. 주변 사람이나 호텔 직원에게 이 문장을 보여주세요.</p>
+      <div id="help-phrase"></div>
+      <small>공식 안내　<a href="https://www.gov.uk/foreign-travel-advice/vietnam/getting-help" target="_blank" rel="noopener noreferrer">영국 정부</a> · <a href="https://www.mofa.go.kr/vn-ko/wpge/m_2191/contents.do" target="_blank" rel="noopener noreferrer">주베트남 대한민국 대사관</a></small>
+    </section>
+    <div class="wrap columns lower">
+      <dialog class="panel" id="chat" aria-label="AI 상담">
+        <div class="row">
+          <h2><i data-lucide="messages-square"></i>AI 상담</h2>
+          <button id="reset"><i data-lucide="rotate-ccw"></i>대화 초기화</button><button id="hide-chat" aria-label="상담 닫기"><i data-lucide="x"></i></button>
+        </div>
+        <button id="context" hidden></button>
+        <div id="intro">
+          <div class="agent"><img src="/mark.svg" alt="">V-MEDI CARE <span>AI</span></div>
+          <p>안녕하세요. 베트남 병원 이용을 도와드릴게요.<br>필요한 베트남어 표현도 함께 물어보세요.</p>
+          <h3>이렇게 질문해 보세요</h3>
+          <div id="examples">
+            <button>접수 창구를 베트남어로 어떻게 물어보나요?</button>
+            <button>첫 방문 시 준비물은 무엇인가요?</button>
+            <button>영문 진단서는 어떻게 받나요?</button>
+          </div>
+        </div>
+        <div id="log" role="log" aria-label="대화 내용"></div>
+        <a class="notice" href="tel:115"><i data-lucide="phone-call"></i>응급 상황에는 답변을 기다리지 말고 즉시 현지 구급차 115로 전화하세요.</a>
+        <form>
+          <textarea aria-label="질문" rows="2" placeholder="병원 이용이나 진료 절차에 대해 질문하세요" maxlength="3000"></textarea>
+          <div class="row">
+            <small role="status"><b>Enter로 전송 · Shift+Enter로 줄바꿈</b></small>
+            <button id="send" disabled>전송<i data-lucide="send"></i></button>
+          </div>
+        </form>
+        <small>질문과 대화 맥락이 OpenAI로 전송됩니다. 개인정보는 입력하지 마세요. 진단·처방·예약은 제공하지 않습니다.</small>
+      </dialog>
+      <section class="panel" id="faq">
+        <h2><i data-lucide="circle-help"></i>자주 묻는 질문</h2>
+        <details><summary>병원 이용 · 어디에서 접수하나요?</summary>
+          <p>안내 데스크에서 접수 창구를 물어보고 대기 장소와 호출 방법을 확인하세요. <a href="#guide">방문 준비물 확인</a></p></details>
+        <details><summary>의료 통역 · 한국어 통역이 가능한가요?</summary>
+          <p>병원 공식 연락처로 진료 날짜와 진료과를 알리고 사전 신청 여부와 비용을 물어보세요. <a href="#phrases">한·베 표현 보기</a></p></details>
+        <details><summary>진료비 · 비용은 어떻게 문의하나요?</summary>
+          <p>접수나 수납 창구에서 예상 비용을 물어보고 검사비와 약값이 포함되는지 확인하세요.</p></details>
+        <details><summary>보험 · 출국 전에 무엇을 챙겨야 하나요?</summary>
+          <p>가입한 보험사에 진단서, 영수증, 진료비 세부 내역서 등 필요한 서류와 발급 언어, 원본 제출 여부를 문의하세요.</p></details>
+        <details><summary>교통 · 병원까지 어떻게 이동하나요?</summary>
+          <p>병원 공식 안내에서 지점과 출입구 주소를 먼저 확인하고 지도에서 이동 경로를 찾아보세요. 응급 상황이면 즉시 115로 전화하세요.</p></details>
+        <details><summary>약국 · 복용 방법은 어떻게 확인하나요?</summary>
+          <p>처방전과 복용 중인 약 정보를 약사에게 보여주세요. 용법과 주의 사항은 약사에게 글로 적어 달라고 요청하세요.</p></details>
+      </section>
+    </div>
+    <dialog id="display" aria-label="의료진에게 보여 주기">
+      <div class="row"><a class="call" href="tel:115">구급차 115</a><button aria-label="큰 글씨 닫기"><i data-lucide="x"></i></button></div>
+      <p lang="vi"></p><p lang="ko"></p>
+    </dialog>
+    <dialog id="consent" aria-label="위치 사용 동의">
+      <h2>현재 위치로 찾기</h2>
+      <p>위치를 한 번 확인하고 소수점 세 자리까지의 좌표와 선택한 진료과를 Google Maps로 전달합니다. 거부해도 지역 검색을 이용할 수 있습니다.</p>
+      <div class="row"><button id="deny">취소</button><button id="agree">동의하고 지도 열기</button></div>
+    </dialog>
+  </main>
+  <footer><div class="wrap">V-MEDI CARE는 의료기관이나 정부가 운영하는 공식 서비스가 아닌 독립적인 의료 정보 안내 서비스입니다.</div></footer>
+  <nav class="mobile" aria-label="하단 바로가기">
+    <a href="#top"><i data-lucide="house"></i>홈</a>
+    <a href="#departments"><i data-lucide="hospital"></i>진료과</a>
+    <a href="#phrases"><i data-lucide="languages"></i>의료 표현</a>
+    <a href="#chat"><i data-lucide="messages-square"></i>AI 상담</a>
+    <a href="#emergency"><i data-lucide="siren"></i>응급 안내</a>
+  </nav>
+  <button id="floating" aria-haspopup="dialog" aria-controls="chat"><i data-lucide="messages-square"></i>AI 상담</button>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
